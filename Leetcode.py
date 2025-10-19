@@ -1,0 +1,20 @@
+class Solution:
+    def isScramble(self, s1: str, s2: str) -> bool:
+        @lru_cache(None)
+        def solve(a, b):
+            if a == b:
+                return True
+            if sorted(a) != sorted(b):
+                return False
+            n = len(a)
+            for i in range(1, n):
+                # Case 1: no swap
+                if solve(a[:i], b[:i]) and solve(a[i:], b[i:]):
+                    return True
+                # Case 2: with swap
+                if solve(a[:i], b[-i:]) and solve(a[i:], b[:-i]):
+                    return True
+            return False
+
+        return solve(s1, s2)
+        
